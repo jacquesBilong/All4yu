@@ -3,2052 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="All4yu - Spa & Beauté à Bruxelles. Massages, soins visage, rituels bien-être dans un cadre d'exception. Réservez votre moment de détente." />
-  <meta name="keywords" content="spa, massage, bien-être, soins visage, Bruxelles, relaxation, hammam" />
-  <meta name="author" content="All4yu" />
-  <meta property="og:title" content="All4yu - Spa & Beauté" />
-  <meta property="og:description" content="Offrez-vous un moment de détente absolue dans notre espace bien-être à Bruxelles." />
+  <title>Maguy Beauty & Wellness | Bien-être à Bruxelles</title>
+  <meta
+    name="description"
+    content="Maguy Beauty & Wellness vous accueille à Bruxelles dans un univers intime, chaleureux et raffiné. Massage relaxant, pierres chaudes, rituel sensoriel sur futon et soins bien-être sur mesure."
+  />
+  <meta
+    name="keywords"
+    content="massage Bruxelles, bien-être Bruxelles, futon massage, spa Bruxelles, relaxation, pierres chaudes, soin visage, gommage corps"
+  />
+  <meta name="author" content="Maguy Beauty & Wellness" />
+
+  <meta property="og:title" content="Maguy Beauty & Wellness" />
+  <meta
+    property="og:description"
+    content="Un espace de détente profonde, de douceur et de reconnexion à soi à Bruxelles."
+  />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0d0b09" />
-  <title>All4yu | Spa & Beauté - Bien-être d'exception à Bruxelles</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-  <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #0d0b09;
-      --bg2: #131009;
-      --bg3: #191410;
-      --surface: rgba(255,255,255,0.04);
-      --surface-2: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.08);
-      --border-strong: rgba(240,192,96,0.18);
-      --amber: #f0c060;
-      --amber2: #c9922a;
-      --amber3: #f7d28b;
-      --text: #f0ebe3;
-      --text-light: #e8e0d5;
-      --muted: #9e9186;
-      --muted-2: #7a6e63;
-      --white: #ffffff;
-      --shadow-sm: 0 8px 24px rgba(0,0,0,0.25);
-      --shadow-md: 0 18px 40px rgba(0,0,0,0.35);
-      --shadow-lg: 0 28px 60px rgba(0,0,0,0.45);
-      --radius: 22px;
-      --radius-sm: 14px;
-      --transition-fast: 0.2s ease;
-      --transition-base: 0.35s ease;
-      --transition-slow: 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      font-family: 'Outfit', sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(240,192,96,0.08), transparent 30%),
-        radial-gradient(circle at right center, rgba(201,146,42,0.07), transparent 30%),
-        linear-gradient(180deg, #0d0b09 0%, #120f0b 55%, #0d0b09 100%);
-      color: var(--text);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a, button, input, textarea {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--amber);
-      outline-offset: 4px;
-    }
-
-    .play {
-      font-family: 'Playfair Display', serif;
-    }
-
-    .container {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
-    }
-
-    .noise::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9998;
-      opacity: 0.022;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
-    }
-
-    .loader {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000;
-      transition: opacity .45s ease, visibility .45s ease;
-    }
-
-    .loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .loader-content {
-      text-align: center;
-    }
-
-    .loader-spinner {
-      width: 54px;
-      height: 54px;
-      border: 2px solid var(--border);
-      border-top-color: var(--amber);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 18px;
-    }
-
-    .loader-text {
-      font-size: 11px;
-      letter-spacing: .34em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      padding: 20px 0;
-      transition: all var(--transition-base);
-    }
-
-    .header.scrolled {
-      background: rgba(13, 11, 9, 0.84);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-    }
-
-    .header-inner {
-      width: min(1400px, calc(100% - 48px));
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-    }
-
-    .logo {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .logo-eyebrow {
-      font-size: 9px;
-      letter-spacing: .36em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
-
-    .logo-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: .04em;
-      color: var(--text);
-      transition: color var(--transition-fast);
-    }
-
-    .logo:hover .logo-name {
-      color: var(--amber);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-    }
-
-    .nav-link {
-      font-size: 12px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      position: relative;
-      transition: color var(--transition-fast);
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 0;
-      height: 1px;
-      background: var(--amber);
-      transition: width var(--transition-fast);
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--amber);
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
-    }
-
-    .btn-cta,
-    .btn-primary,
-    .btn-secondary {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      font-family: 'Outfit', sans-serif;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .btn-cta {
-      font-size: 11px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      padding: 12px 20px;
-      font-weight: 500;
-      background: rgba(240,192,96,0.03);
-    }
-
-    .btn-cta:hover {
-      background: var(--amber);
-      color: var(--bg);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-primary {
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, var(--amber3), var(--amber2));
-      color: var(--bg);
-      border: none;
-      padding: 16px 28px;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(201,146,42,0.22);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 30px rgba(201,146,42,0.28);
-    }
-
-    .btn-secondary {
-      font-size: 11px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      background: rgba(255,255,255,0.02);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 15px 26px;
-      font-weight: 500;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--amber);
-      color: var(--amber);
-      transform: translateY(-2px);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .mobile-menu-btn span {
-      display: block;
-      width: 20px;
-      height: 2px;
-      background: var(--text);
-      transition: all var(--transition-fast);
-    }
-
-    .mobile-menu-btn.active span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .mobile-menu-btn.active span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .mobile-menu-btn.active span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .mobile-nav {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: min(86%, 380px);
-      height: 100vh;
-      background: rgba(19,16,9,0.96);
-      backdrop-filter: blur(20px);
-      z-index: 999;
-      padding: 110px 28px 32px;
-      transition: right var(--transition-base);
-      border-left: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .mobile-nav.active {
-      right: 0;
-    }
-
-    .mobile-nav-links {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .mobile-nav-link {
-      font-size: 16px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      transition: color var(--transition-fast);
-    }
-
-    .mobile-nav-link:hover {
-      color: var(--amber);
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(2px);
-      z-index: 998;
-      opacity: 0;
-      visibility: hidden;
-      transition: all var(--transition-base);
-    }
-
-    .overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(13,11,9,0.25) 0%, rgba(13,11,9,0.1) 45%, rgba(13,11,9,0.2) 100%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 140px 48px 80px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-content-inner {
-      max-width: 620px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-tag {
-      font-size: 10px;
-      letter-spacing: .4em;
-      text-transform: uppercase;
-      color: var(--amber);
-      margin-bottom: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hero-tag::before {
-      content: '';
-      width: 38px;
-      height: 1px;
-      background: var(--amber2);
-      flex-shrink: 0;
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(48px, 5.6vw, 84px);
-      font-weight: 400;
-      line-height: 1.04;
-      margin-bottom: 24px;
-      color: var(--text);
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--amber);
-    }
-
-    .hero-sub {
-      font-size: 16px;
-      line-height: 1.9;
-      color: var(--muted);
-      max-width: 520px;
-      font-weight: 300;
-      margin-bottom: 34px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-
-    .hero-mini-info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 6px;
-    }
-
-    .hero-mini-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 12px;
-      color: var(--text-light);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      backdrop-filter: blur(10px);
-    }
-
-    .hero-mini-card i {
-      color: var(--amber);
-    }
-
-    .hero-media {
-      position: relative;
-      background: var(--bg2);
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.42;
-      transition: transform 8s ease;
-    }
-
-    .hero-media:hover .hero-bg {
-      transform: scale(1.03);
-    }
-
-    .hero-gallery {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding: 56px;
-      height: 100%;
-      align-content: center;
-    }
-
-    .hero-gallery-item {
-      overflow: hidden;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-      position: relative;
-      background: rgba(255,255,255,0.02);
-    }
-
-    .hero-gallery-item:first-child {
-      margin-top: 70px;
-    }
-
-    .hero-gallery-img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      transition: transform var(--transition-slow);
-    }
-
-    .hero-gallery-item:hover .hero-gallery-img {
-      transform: scale(1.07);
-    }
-
-    .hero-gallery-item::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(13,11,9,0.24), transparent 40%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      position: absolute;
-      right: 40px;
-      bottom: 40px;
-      z-index: 3;
-      background: rgba(13,11,9,0.88);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-badge-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
-      color: var(--amber);
-      line-height: 1;
-    }
-
-    .hero-badge-text {
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .marquee {
-      background: rgba(255,255,255,0.015);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      padding: 16px 0;
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 30s linear infinite;
-    }
-
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-
-    .marquee-item {
-      font-size: 10px;
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      color: rgba(240,235,227,0.45);
-      padding: 0 28px;
-      white-space: nowrap;
-    }
-
-    .marquee-separator {
-      color: var(--amber2);
-      padding: 0 8px;
-    }
-
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .benefits {
-      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
-      border-bottom: 1px solid var(--border);
-    }
-
-    .benefits-grid {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .benefit-card {
-      padding: 28px 18px;
-      border-right: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: background var(--transition-fast);
-    }
-
-    .benefit-card:last-child {
-      border-right: none;
-    }
-
-    .benefit-card:hover {
-      background: rgba(240,192,96,0.04);
-    }
-
-    .benefit-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(240,192,96,0.15);
-      background: rgba(240,192,96,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--amber);
-      flex-shrink: 0;
-      font-size: 14px;
-    }
-
-    .benefit-text {
-      font-size: 13px;
-      line-height: 1.6;
-      color: rgba(240,235,227,0.76);
-      font-weight: 300;
-    }
-
-    .section {
-      padding: 110px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-eyebrow {
-      font-size: 10px;
-      letter-spacing: .38em;
-      text-transform: uppercase;
-      color: var(--amber);
-      margin-bottom: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-eyebrow::before,
-    .section-eyebrow::after {
-      content: '';
-      width: 28px;
-      height: 1px;
-      background: var(--amber2);
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(34px, 4vw, 54px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 18px;
-    }
-
-    .section-title em {
-      color: var(--amber);
-      font-style: italic;
-    }
-
-    .section-subtitle {
-      font-size: 15px;
-      line-height: 1.85;
-      color: var(--muted);
-      max-width: 700px;
-      margin: 0 auto;
-      font-weight: 300;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .service-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
-    }
-
-    .service-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(240,192,96,0.16);
-      box-shadow: var(--shadow-md);
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.045));
-    }
-
-    .service-image-wrapper {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .service-image {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      transition: transform var(--transition-slow);
-    }
-
-    .service-card:hover .service-image {
-      transform: scale(1.06);
-    }
-
-    .service-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(13,11,9,0.78), transparent 55%);
-    }
-
-    .service-chip {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      z-index: 2;
-      background: rgba(13,11,9,0.78);
-      border: 1px solid rgba(240,192,96,0.18);
-      color: var(--amber);
-      font-size: 10px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      padding: 8px 12px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-
-    .service-content {
-      padding: 26px;
-    }
-
-    .service-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 11px;
-      letter-spacing: .22em;
-      color: var(--amber2);
-      margin-bottom: 10px;
-    }
-
-    .service-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-
-    .service-description {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 22px;
-      min-height: 74px;
-    }
-
-    .service-link {
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--amber);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      transition: all var(--transition-fast);
-    }
-
-    .service-link i {
-      transition: transform var(--transition-fast);
-    }
-
-    .service-link:hover i {
-      transform: translateX(4px);
-    }
-
-    .about {
-      padding: 110px 0;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.02)),
-        var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .about-grid {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .about-image {
-      position: relative;
-      overflow: hidden;
-      border-radius: 28px;
-      border: 1px solid var(--border);
-      min-height: 620px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .about-img {
-      width: 100%;
-      height: 100%;
-      min-height: 620px;
-      object-fit: cover;
-      transition: transform 8s ease;
-    }
-
-    .about-image:hover .about-img {
-      transform: scale(1.04);
-    }
-
-    .about-image::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(13,11,9,0.45), rgba(13,11,9,0.08) 45%);
-      pointer-events: none;
-    }
-
-    .about-badge {
-      position: absolute;
-      left: 28px;
-      bottom: 28px;
-      z-index: 2;
-      background: rgba(13,11,9,0.88);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 20px 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .about-badge-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 46px;
-      color: var(--amber);
-      line-height: 1;
-    }
-
-    .about-badge-text {
-      font-size: 10px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .about-content {
-      padding: 10px 10px 10px 6px;
-    }
-
-    .about-text {
-      font-size: 15px;
-      line-height: 1.9;
-      color: var(--muted);
-      font-weight: 300;
-      margin-top: 20px;
-      max-width: 620px;
-    }
-
-    .about-features {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 28px;
-      max-width: 620px;
-    }
-
-    .about-feature {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(255,255,255,0.02);
-    }
-
-    .about-feature i {
-      color: var(--amber);
-      margin-top: 3px;
-    }
-
-    .about-feature span {
-      font-size: 14px;
-      line-height: 1.6;
-      color: rgba(240,235,227,0.78);
-      font-weight: 300;
-    }
-
-    .about-signature {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 30px;
-      color: var(--amber);
-      margin-top: 36px;
-    }
-
-    .stats-wrap {
-      padding: 0 0 110px;
-    }
-
-    .stats {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .stat-card {
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 24px;
-      text-align: center;
-      background: rgba(255,255,255,0.02);
-      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
-    }
-
-    .stat-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(240,192,96,0.16);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 54px;
-      color: var(--amber);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 12px;
-      line-height: 1.6;
-    }
-
-    .contact-section {
-      padding: 0 0 110px;
-    }
-
-    .contact-grid {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 26px;
-    }
-
-    .contact-info,
-    .contact-form {
-      border-radius: 28px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .contact-info {
-      background: linear-gradient(180deg, rgba(255,255,255,0.022), rgba(255,255,255,0.03));
-      padding: 56px 40px;
-    }
-
-    .contact-details {
-      margin-top: 36px;
-    }
-
-    .contact-item {
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .contact-item:first-child {
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-icon {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: rgba(240,192,96,0.08);
-      border: 1px solid rgba(240,192,96,0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--amber);
-      font-size: 16px;
-    }
-
-    .contact-label {
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--amber2);
-      margin-bottom: 7px;
-    }
-
-    .contact-value,
-    .contact-value a {
-      font-size: 15px;
-      color: rgba(240,235,227,0.78);
-      font-weight: 300;
-      line-height: 1.7;
-      text-decoration: none;
-    }
-
-    .contact-value a:hover {
-      color: var(--amber);
-    }
-
-    .contact-form {
-      background: linear-gradient(180deg, rgba(255,255,255,0.016), rgba(255,255,255,0.03));
-      padding: 56px 40px;
-    }
-
-    .contact-note {
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      max-width: 620px;
-      font-weight: 300;
-    }
-
-    .form-group {
-      margin-bottom: 24px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .form-label {
-      font-size: 10px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .form-input,
-    .form-textarea,
-    .form-select {
-      width: 100%;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 16px;
-      font-size: 14px;
-      color: var(--text);
-      font-family: 'Outfit', sans-serif;
-      font-weight: 300;
-      outline: none;
-      transition: all var(--transition-fast);
-    }
-
-    .form-input::placeholder,
-    .form-textarea::placeholder {
-      color: #7f746a;
-    }
-
-    .form-input:focus,
-    .form-textarea:focus,
-    .form-select:focus {
-      border-color: rgba(240,192,96,0.35);
-      box-shadow: 0 0 0 4px rgba(240,192,96,0.06);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 140px;
-    }
-
-    .form-status {
-      display: none;
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      font-size: 14px;
-      line-height: 1.6;
-      border: 1px solid transparent;
-    }
-
-    .form-status.success {
-      display: block;
-      background: rgba(46, 125, 50, 0.12);
-      border-color: rgba(76,175,80,0.18);
-      color: #b8e0bb;
-    }
-
-    .form-status.error {
-      display: block;
-      background: rgba(183, 28, 28, 0.10);
-      border-color: rgba(244,67,54,0.18);
-      color: #f1b0b0;
-    }
-
-    .footer {
-      border-top: 1px solid var(--border);
-      background: rgba(255,255,255,0.012);
-      padding: 34px 0 44px;
-    }
-
-    .footer-content {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      color: var(--text);
-    }
-
-    .footer-copyright {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .footer-link {
-      font-size: 11px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-    }
-
-    .footer-link:hover {
-      color: var(--amber);
-    }
-
-    .back-to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, var(--amber3), var(--amber2));
-      color: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(12px);
-      transition: all var(--transition-base);
-      z-index: 99;
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .back-to-top:hover {
-      transform: translateY(-4px);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(34px);
-      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 1100px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-content {
-        padding: 130px 24px 54px;
-      }
-
-      .hero-content-inner {
-        max-width: 100%;
-      }
-
-      .hero-media {
-        min-height: 560px;
-      }
-
-      .hero-gallery {
-        padding: 32px;
-      }
-
-      .hero-gallery-item:first-child {
-        margin-top: 0;
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-content {
-        padding: 4px 0 0;
-      }
-
-      .about-image,
-      .about-img {
-        min-height: 520px;
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .benefits-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .benefit-card:nth-child(2) {
-        border-right: none;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .nav,
-      .header .btn-cta {
-        display: none;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .section,
-      .about {
-        padding: 90px 0;
-      }
-
-      .contact-section,
-      .stats-wrap {
-        padding-bottom: 90px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .container,
-      .header-inner,
-      .benefits-grid,
-      .about-grid,
-      .stats,
-      .contact-grid,
-      .footer-content {
-        width: min(100%, calc(100% - 28px));
-      }
-
-      .hero-content {
-        padding: 120px 14px 42px;
-      }
-
-      .hero-title {
-        font-size: clamp(38px, 11vw, 54px);
-      }
-
-      .hero-sub {
-        font-size: 15px;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .hero-buttons a {
-        width: 100%;
-      }
-
-      .hero-gallery {
-        grid-template-columns: 1fr;
-        padding: 18px;
-      }
-
-      .hero-gallery-img {
-        height: 220px;
-      }
-
-      .hero-badge {
-        right: 18px;
-        left: 18px;
-        bottom: 18px;
-        justify-content: center;
-      }
-
-      .services-grid,
-      .stats,
-      .benefits-grid,
-      .about-features {
-        grid-template-columns: 1fr;
-      }
-
-      .benefit-card {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .benefit-card:last-child {
-        border-bottom: none;
-      }
-
-      .service-description {
-        min-height: auto;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .contact-info,
-      .contact-form {
-        padding: 34px 20px;
-      }
-
-      .about-image,
-      .about-img {
-        min-height: 420px;
-      }
-
-      .about-badge {
-        left: 18px;
-        right: 18px;
-        bottom: 18px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .footer-links {
-        justify-content: center;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="noise">
+<body>
+  <div class="site-noise"></div>
 
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-content">
-      <div class="loader-spinner"></div>
-      <div class="loader-text">All4yu</div>
-    </div>
-  </div>
-
-  <header class="header" id="header">
-    <div class="header-inner">
-      <a href="#accueil" class="logo" aria-label="All4yu accueil">
-        <span class="logo-eyebrow">Spa & Beauté</span>
-        <span class="logo-name play">All4yu</span>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Accueil Maguy Beauty & Wellness">
+        <span class="brand-top">Bien-être · Bruxelles</span>
+        <span class="brand-name">Maguy Beauty & Wellness</span>
       </a>
 
-      <nav class="nav" aria-label="Navigation principale">
-        <a href="#accueil" class="nav-link active">Accueil</a>
-        <a href="#services" class="nav-link">Soins</a>
-        <a href="#apropos" class="nav-link">À propos</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <a href="#contact" class="btn-cta">
-        <i class="fa-solid fa-calendar-check"></i>
-        Réserver
-      </a>
-
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
+
+      <nav class="nav">
+        <a href="#hero">Accueil</a>
+        <a href="#services">Soins</a>
+        <a href="#futon">Expérience Futon</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-outline header-cta">Réserver</a>
     </div>
   </header>
 
-  <aside class="mobile-nav" id="mobileNav" aria-hidden="true">
-    <div class="mobile-nav-links">
-      <a href="#accueil" class="mobile-nav-link">Accueil</a>
-      <a href="#services" class="mobile-nav-link">Soins</a>
-      <a href="#apropos" class="mobile-nav-link">À propos</a>
-      <a href="#contact" class="mobile-nav-link">Contact</a>
-      <a href="#contact" class="btn-primary" style="margin-top: 8px;">Prendre rendez-vous</a>
-    </div>
-  </aside>
-  <div class="overlay" id="overlay"></div>
-
   <main>
-    <section id="accueil" class="hero">
-      <div class="hero-content">
-        <div class="hero-content-inner">
-          <div class="reveal">
-            <div class="hero-tag">Espace spa · massage · relaxation</div>
-            <h1 class="hero-title play">
-              Offrez à votre corps<br>
-              le calme <em>qu’il mérite.</em>
-            </h1>
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Espace sensoriel · détente profonde · élégance</p>
+          <h1>
+            Offrez à votre corps
+            <span>le calme qu’il mérite</span>
+          </h1>
+          <p class="hero-text">
+            Entrez dans un univers de détente profonde, de douceur et de reconnexion à soi.
+            Dans une ambiance intime et raffinée, chaque soin est conçu pour apaiser le corps,
+            libérer les tensions et éveiller les sens.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-fill">Découvrir les soins</a>
+            <a href="#contact" class="btn btn-ghost">Prendre rendez-vous</a>
           </div>
 
-          <div class="reveal" style="transition-delay: .1s;">
-            <p class="hero-sub">
-              Un univers de détente inspiré par la chaleur, les soins sensoriels et l’élégance.
-              Découvrez une expérience bien-être raffinée, pensée pour apaiser le corps et l’esprit dans un cadre intime et premium.
-            </p>
-
-            <div class="hero-buttons">
-              <a href="#services" class="btn-primary">
-                <i class="fa-solid fa-spa"></i>
-                Découvrir les soins
-              </a>
-              <a href="#contact" class="btn-secondary">
-                <i class="fa-solid fa-phone"></i>
-                Prendre rendez-vous
-              </a>
-            </div>
-
-            <div class="hero-mini-info">
-              <div class="hero-mini-card"><i class="fa-solid fa-leaf"></i> Produits naturels</div>
-              <div class="hero-mini-card"><i class="fa-solid fa-clock"></i> Réservation rapide</div>
-              <div class="hero-mini-card"><i class="fa-solid fa-heart"></i> Soins personnalisés</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-media">
-        <img src="https://images.pexels.com/photos/4502717/pexels-photo-4502717.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Ambiance spa élégante" class="hero-bg" loading="lazy">
-        <div class="hero-gallery">
-          <div class="hero-gallery-item">
-            <img src="https://images.pexels.com/photos/4502715/pexels-photo-4502715.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Massage aux pierres chaudes" class="hero-gallery-img" loading="lazy">
-          </div>
-          <div class="hero-gallery-item">
-            <img src="https://images.pexels.com/photos/4502732/pexels-photo-4502732.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Massage relaxant en institut" class="hero-gallery-img" loading="lazy">
+          <div class="hero-points">
+            <span>Ambiance chaleureuse</span>
+            <span>Approche personnalisée</span>
+            <span>Détente profonde</span>
           </div>
         </div>
 
-        <div class="hero-badge">
-          <div class="hero-badge-number play">500+</div>
-          <div class="hero-badge-text">clientes<br>satisfaites</div>
+        <div class="hero-visual reveal delay-1">
+          <div class="hero-card hero-card-main">
+            <img
+              src="https://images.pexels.com/photos/6621460/pexels-photo-6621460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Ambiance bien-être chaleureuse"
+            />
+          </div>
+          <div class="hero-card hero-card-small">
+            <img
+              src="https://images.pexels.com/photos/5240677/pexels-photo-5240677.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Salle de massage élégante"
+            />
+          </div>
+          <div class="floating-badge">
+            <strong>Expérience</strong>
+            <span>sur futon traditionnel</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
+    <section class="marquee">
       <div class="marquee-track">
-        <span class="marquee-item">Massage & Bien-être</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Soins Visage</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Rituel Corps</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Gommage Élixir</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Pierres Chaudes</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Détente Profonde</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Massage & Bien-être</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Soins Visage</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Rituel Corps</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Gommage Élixir</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Pierres Chaudes</span><span class="marquee-separator">◆</span>
-        <span class="marquee-item">Détente Profonde</span><span class="marquee-separator">◆</span>
-      </div>
-    </div>
-
-    <section class="benefits">
-      <div class="benefits-grid">
-        <div class="benefit-card">
-          <div class="benefit-icon"><i class="fa-solid fa-candle-holder"></i></div>
-          <span class="benefit-text">Ambiance apaisante, chaleureuse et raffinée</span>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-          <span class="benefit-text">Soins 100 % personnalisés selon vos besoins</span>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon"><i class="fa-solid fa-seedling"></i></div>
-          <span class="benefit-text">Produits naturels aux textures sensorielles</span>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon"><i class="fa-solid fa-calendar-check"></i></div>
-          <span class="benefit-text">Réservation simple, rapide et agréable</span>
-        </div>
+        <span>Massage sensoriel</span>
+        <span>◆</span>
+        <span>Bien-être profond</span>
+        <span>◆</span>
+        <span>Futon traditionnel</span>
+        <span>◆</span>
+        <span>Rituel corps & esprit</span>
+        <span>◆</span>
+        <span>Détente sur mesure</span>
+        <span>◆</span>
+        <span>Massage sensoriel</span>
+        <span>◆</span>
+        <span>Bien-être profond</span>
+        <span>◆</span>
+        <span>Futon traditionnel</span>
+        <span>◆</span>
+        <span>Rituel corps & esprit</span>
+        <span>◆</span>
+        <span>Détente sur mesure</span>
       </div>
     </section>
 
-    <section id="services" class="section">
+    <section class="section section-services" id="services">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-eyebrow">Nos prestations</div>
-          <h2 class="section-title play">
-            Des soins conçus pour<br>
-            <em>votre équilibre</em>
-          </h2>
-          <p class="section-subtitle">
-            Chaque séance est pensée pour vous offrir un moment de relâchement profond, dans un cadre élégant, confortable et apaisant.
+        <div class="section-head reveal">
+          <p class="eyebrow">Nos soins</p>
+          <h2>Des soins conçus pour <span>votre équilibre</span></h2>
+          <p class="section-sub">
+            Chaque séance est pensée comme une parenthèse de calme, de relâchement
+            et de ressourcement dans un cadre feutré et raffiné.
           </p>
         </div>
 
         <div class="services-grid">
           <article class="service-card reveal">
-            <div class="service-image-wrapper">
-              <span class="service-chip">Signature</span>
-              <img src="https://images.pexels.com/photos/4502715/pexels-photo-4502715.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Massage aux pierres chaudes" class="service-image" loading="lazy">
-              <div class="service-overlay"></div>
+            <div class="service-image">
+              <img
+                src="https://images.pexels.com/photos/4502715/pexels-photo-4502715.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Massage relaxant"
+              />
             </div>
-            <div class="service-content">
-              <div class="service-number">01</div>
-              <h3 class="service-title play">Massage aux Pierres Chaudes</h3>
-              <p class="service-description">
-                Les pierres de basalte volcaniques diffusent une chaleur enveloppante pour libérer les tensions profondes.
+            <div class="service-body">
+              <span class="service-number">01</span>
+              <h3>Massage relaxant</h3>
+              <p>
+                Des gestes enveloppants et harmonieux pour apaiser le stress
+                et détendre tout le corps.
               </p>
-              <a href="#contact" class="service-link">Réserver ce soin <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
 
-          <article class="service-card reveal" style="transition-delay: .07s;">
-            <div class="service-image-wrapper">
-              <span class="service-chip">Relaxation</span>
-              <img src="https://images.pexels.com/photos/4502732/pexels-photo-4502732.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Massage relaxant" class="service-image" loading="lazy">
-              <div class="service-overlay"></div>
+          <article class="service-card reveal delay-1">
+            <div class="service-image">
+              <img
+                src="https://images.pexels.com/photos/4502717/pexels-photo-4502717.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Massage aux pierres chaudes"
+              />
             </div>
-            <div class="service-content">
-              <div class="service-number">02</div>
-              <h3 class="service-title play">Massage Relaxant</h3>
-              <p class="service-description">
-                Des gestes fluides et profonds pour relâcher le stress, alléger le corps et retrouver un véritable apaisement.
+            <div class="service-body">
+              <span class="service-number">02</span>
+              <h3>Massage aux pierres chaudes</h3>
+              <p>
+                La chaleur des pierres aide à libérer les tensions profondes
+                et procure une sensation d’apaisement total.
               </p>
-              <a href="#contact" class="service-link">Réserver ce soin <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
 
-          <article class="service-card reveal" style="transition-delay: .14s;">
-            <div class="service-image-wrapper">
-              <span class="service-chip">Corps</span>
-              <img src="https://images.pexels.com/photos/4502720/pexels-photo-4502720.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gommage corps élixir" class="service-image" loading="lazy">
-              <div class="service-overlay"></div>
+          <article class="service-card reveal delay-2">
+            <div class="service-image">
+              <img
+                src="https://images.pexels.com/photos/5240634/pexels-photo-5240634.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Rituel corps signature"
+              />
             </div>
-            <div class="service-content">
-              <div class="service-number">03</div>
-              <h3 class="service-title play">Gommage Corps Élixir</h3>
-              <p class="service-description">
-                Un soin exfoliant aux huiles botaniques pour révéler une peau lumineuse, douce et délicatement parfumée.
+            <div class="service-body">
+              <span class="service-number">03</span>
+              <h3>Rituel corps signature</h3>
+              <p>
+                Un moment complet de relâchement et de ressourcement,
+                pensé pour rééquilibrer le corps et l’esprit.
               </p>
-              <a href="#contact" class="service-link">Réserver ce soin <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-image-wrapper">
-              <span class="service-chip">Visage</span>
-              <img src="https://images.pexels.com/photos/3822742/pexels-photo-3822742.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Soin visage signature" class="service-image" loading="lazy">
-              <div class="service-overlay"></div>
+            <div class="service-image">
+              <img
+                src="https://images.pexels.com/photos/6663367/pexels-photo-6663367.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Soin visage éclat"
+              />
             </div>
-            <div class="service-content">
-              <div class="service-number">04</div>
-              <h3 class="service-title play">Soin Visage Signature</h3>
-              <p class="service-description">
-                Un rituel sur mesure pour sublimer l’éclat naturel de votre peau avec des actifs choisis avec soin.
+            <div class="service-body">
+              <span class="service-number">04</span>
+              <h3>Soin visage éclat</h3>
+              <p>
+                Un soin délicat pour illuminer la peau, détendre les traits
+                et révéler l’éclat naturel du visage.
               </p>
-              <a href="#contact" class="service-link">Réserver ce soin <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
 
-          <article class="service-card reveal" style="transition-delay: .07s;">
-            <div class="service-image-wrapper">
-              <span class="service-chip">Rituel</span>
-              <img src="https://images.pexels.com/photos/4262123/pexels-photo-4262123.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Rituel hammam" class="service-image" loading="lazy">
-              <div class="service-overlay"></div>
+          <article class="service-card reveal delay-1">
+            <div class="service-image">
+              <img
+                src="https://images.pexels.com/photos/5240682/pexels-photo-5240682.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Gommage corps"
+              />
             </div>
-            <div class="service-content">
-              <div class="service-number">05</div>
-              <h3 class="service-title play">Rituel Hammam</h3>
-              <p class="service-description">
-                Chaleur, vapeur et gommage traditionnel pour un renouveau global du corps, de la peau et de l’esprit.
+            <div class="service-body">
+              <span class="service-number">05</span>
+              <h3>Gommage corps</h3>
+              <p>
+                Une exfoliation douce pour purifier, lisser et sublimer la peau
+                dans un véritable moment de confort.
               </p>
-              <a href="#contact" class="service-link">Réserver ce soin <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
 
-          <article class="service-card reveal" style="transition-delay: .14s;">
-            <div class="service-image-wrapper">
-              <span class="service-chip">Tonus</span>
-              <img src="https://images.pexels.com/photos/4502717/pexels-photo-4502717.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modelage suédois" class="service-image" loading="lazy">
-              <div class="service-overlay"></div>
+          <article class="service-card reveal delay-2">
+            <div class="service-image">
+              <img
+                src="https://images.pexels.com/photos/6621336/pexels-photo-6621336.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Rituel sensoriel sur futon"
+              />
             </div>
-            <div class="service-content">
-              <div class="service-number">06</div>
-              <h3 class="service-title play">Modelage Suédois</h3>
-              <p class="service-description">
-                Une technique efficace pour stimuler la circulation, dénouer les muscles et retrouver une sensation de vitalité.
+            <div class="service-body">
+              <span class="service-number">06</span>
+              <h3>Rituel sensoriel sur futon</h3>
+              <p>
+                Une expérience immersive réalisée sur futon traditionnel,
+                favorisant une détente profonde et une reconnexion à soi.
               </p>
-              <a href="#contact" class="service-link">Réserver ce soin <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="apropos" class="about">
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <img src="https://images.pexels.com/photos/3779696/pexels-photo-3779696.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Fondatrice ou responsable de l'espace All4yu" class="about-img" loading="lazy">
-          <div class="about-badge">
-            <div class="about-badge-number play">15+</div>
-            <div class="about-badge-text">Années d’expertise</div>
-          </div>
+    <section class="section futon-section" id="futon">
+      <div class="container futon-grid">
+        <div class="futon-visual reveal">
+          <img
+            src="https://images.pexels.com/photos/6621457/pexels-photo-6621457.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Massage sur futon dans une ambiance chaleureuse"
+          />
         </div>
 
-        <div class="about-content">
-          <div class="reveal">
-            <div class="section-eyebrow">À propos</div>
-            <h2 class="section-title play">
-              Un espace pensé pour ralentir,<br>
-              respirer <em>et se retrouver.</em>
-            </h2>
-          </div>
+        <div class="futon-content reveal delay-1">
+          <p class="eyebrow">Expérience futon</p>
+          <h2>L’expérience futon, <span>autrement</span></h2>
+          <p>
+            Pratiqué sur futon traditionnel, au sol, dans une atmosphère tamisée et apaisante,
+            ce soin offre une approche plus immersive du bien-être.
+          </p>
+          <p>
+            Cette installation favorise la fluidité des mouvements, le relâchement global
+            du corps et une sensation de confort profond.
+          </p>
+          <p>
+            Inspirée de traditions anciennes du soin et de la relaxation, cette expérience
+            invite au lâcher-prise, à l’écoute de soi et à une détente authentique.
+          </p>
 
-          <div class="reveal" style="transition-delay: .1s;">
-            <p class="about-text">
-              All4yu propose des instants de détente haut de gamme, dans une atmosphère intime, douce et rassurante.
-              Notre mission est simple : vous aider à relâcher la pression du quotidien et à retrouver une sensation de légèreté.
-            </p>
-
-            <p class="about-text">
-              L’univers visuel s’inspire des bougies, de la chaleur minérale, des gestes enveloppants et des textures naturelles
-              pour transmettre immédiatement la sérénité, la confiance et le confort.
-            </p>
-
-            <div class="about-features">
-              <div class="about-feature">
-                <i class="fa-solid fa-spa"></i>
-                <span>Cadre élégant et apaisant pour une vraie parenthèse bien-être.</span>
-              </div>
-              <div class="about-feature">
-                <i class="fa-solid fa-user-check"></i>
-                <span>Approche humaine avec écoute, douceur et attention au détail.</span>
-              </div>
-              <div class="about-feature">
-                <i class="fa-solid fa-droplet"></i>
-                <span>Soins sensoriels pensés pour le corps, la peau et l’esprit.</span>
-              </div>
-              <div class="about-feature">
-                <i class="fa-solid fa-face-smile"></i>
-                <span>Expérience premium conçue pour vous faire repartir plus légère.</span>
-              </div>
-            </div>
-
-            <div class="about-signature">Avec soin, All4yu.</div>
+          <div class="futon-features">
+            <div class="feature-box">Cadre intime</div>
+            <div class="feature-box">Ambiance chaleureuse</div>
+            <div class="feature-box">Approche personnalisée</div>
+            <div class="feature-box">Détente profonde</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="stats-wrap">
-      <div class="stats">
-        <div class="stat-card reveal">
-          <div class="stat-number play">15+</div>
-          <div class="stat-label">Années d’expérience</div>
+    <section class="section section-about" id="about">
+      <div class="container about-grid">
+        <div class="about-content reveal">
+          <p class="eyebrow">À propos</p>
+          <h2>Un espace pensé pour ralentir, respirer <span>et se retrouver</span></h2>
+          <p>
+            Maguy vous accueille dans un univers dédié à la sérénité, à l’écoute
+            et au bien-être. Chaque séance est pensée comme un moment privilégié,
+            dans le respect du corps, du rythme et des besoins de chacun.
+          </p>
+          <p>
+            L’atmosphère du lieu, la douceur des gestes et la qualité de l’accueil
+            se rejoignent pour offrir une expérience élégante, apaisante
+            et profondément régénérante.
+          </p>
+          <p>
+            Le voyage sensoriel proposé s’inspire de traditions ancestrales du bien-être.
+            Bien plus qu’un simple soin, il invite à la détente profonde
+            et à une reconnexion authentique à soi.
+          </p>
         </div>
-        <div class="stat-card reveal" style="transition-delay: .08s;">
-          <div class="stat-number play">500+</div>
-          <div class="stat-label">Clientes satisfaites</div>
-        </div>
-        <div class="stat-card reveal" style="transition-delay: .16s;">
-          <div class="stat-number play">6</div>
-          <div class="stat-label">Soins signature</div>
-        </div>
-        <div class="stat-card reveal" style="transition-delay: .24s;">
-          <div class="stat-number play">100%</div>
-          <div class="stat-label">Produits naturels</div>
+
+        <div class="about-side reveal delay-1">
+          <div class="about-card">
+            <h3>Un cocon de douceur</h3>
+            <p>
+              La salle a été pensée pour créer une bulle de calme, avec une lumière douce,
+              une ambiance feutrée et un décor minimaliste favorisant la détente immédiate.
+            </p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <strong>500+</strong>
+              <span>moments de détente</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>attention personnalisée</span>
+            </div>
+            <div class="stat-box">
+              <strong>1</strong>
+              <span>espace intime</span>
+            </div>
+            <div class="stat-box">
+              <strong>6+</strong>
+              <span>soins bien-être</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact-section">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="reveal">
-            <div class="section-eyebrow">Contact</div>
-            <h2 class="section-title play">
-              Réservez votre<br>
-              <em>moment bien-être</em>
-            </h2>
-            <p class="contact-note">
-              Contactez-nous pour réserver un soin, demander des informations ou organiser votre prochaine pause détente.
-            </p>
-          </div>
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Réservez votre <span>moment bien-être</span></h2>
+          <p class="contact-intro">
+            Pour toute demande d’information ou de rendez-vous, laissez votre message.
+            Une réponse vous sera apportée dans les plus brefs délais.
+          </p>
 
-          <div class="contact-details">
-            <div class="contact-item reveal">
-              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div>
-                <div class="contact-label">Adresse</div>
-                <div class="contact-value">Rue des Mimosas 24, 1000 Bruxelles</div>
-              </div>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-label">Adresse</span>
+              <p>Bruxelles, Belgique</p>
             </div>
-
-            <div class="contact-item reveal" style="transition-delay: .05s;">
-              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-              <div>
-                <div class="contact-label">Téléphone</div>
-                <div class="contact-value"><a href="tel:+3221234567">+32 2 123 45 67</a></div>
-              </div>
+            <div class="contact-item">
+              <span class="contact-label">Téléphone</span>
+              <p><a href="tel:+32000000000">+32 000 00 00 00</a></p>
             </div>
-
-            <div class="contact-item reveal" style="transition-delay: .1s;">
-              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-              <div>
-                <div class="contact-label">Email</div>
-                <div class="contact-value"><a href="mailto:contact@all4yu.be">contact@all4yu.be</a></div>
-              </div>
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <p><a href="mailto:contact@maguybeauty.be">contact@maguybeauty.be</a></p>
             </div>
-
-            <div class="contact-item reveal" style="transition-delay: .15s;">
-              <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
-              <div>
-                <div class="contact-label">Horaires</div>
-                <div class="contact-value">Lundi – Samedi · 9h00 à 19h00</div>
-              </div>
+            <div class="contact-item">
+              <span class="contact-label">Horaires</span>
+              <p>Lundi au samedi · 9h00 à 19h00</p>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">WhatsApp</span>
+              <p><a href="https://wa.me/32000000000" target="_blank" rel="noopener">Écrire sur WhatsApp</a></p>
             </div>
           </div>
         </div>
 
-        <div class="contact-form">
-          <div class="reveal">
-            <div class="section-eyebrow">Formulaire</div>
-            <h3 class="section-title play" style="font-size: clamp(28px, 4vw, 38px);">
-              Envoyez-nous<br>
-              <em>votre demande</em>
-            </h3>
-            <p class="contact-note">
-              Remplissez le formulaire ci-dessous. Vous pouvez ensuite brancher ce formulaire à EmailJS, Formspree ou à votre backend PHP.
-            </p>
-          </div>
-
-          <div class="reveal" style="transition-delay: .1s;">
-            <form id="contactForm" style="margin-top: 32px;" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="nom">Votre nom</label>
-                  <input id="nom" class="form-input" name="nom" placeholder="Marie Dupont" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="telephone">Téléphone</label>
-                  <input id="telephone" class="form-input" name="telephone" placeholder="+32 XXX XX XX XX" required>
-                </div>
-              </div>
-
+        <div class="contact-form-wrap reveal delay-1">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="email">Adresse e-mail</label>
-                <input id="email" class="form-input" type="email" name="email" placeholder="marie@example.com" required>
+                <label for="name">Nom</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom" required />
               </div>
-
               <div class="form-group">
-                <label class="form-label" for="soin">Soin souhaité</label>
-                <select id="soin" class="form-select" name="soin">
-                  <option value="">Choisir un soin</option>
-                  <option>Massage aux Pierres Chaudes</option>
-                  <option>Massage Relaxant</option>
-                  <option>Gommage Corps Élixir</option>
-                  <option>Soin Visage Signature</option>
-                  <option>Rituel Hammam</option>
-                  <option>Modelage Suédois</option>
-                </select>
+                <label for="phone">Téléphone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+32 ..." required />
               </div>
+            </div>
 
-              <div class="form-group">
-                <label class="form-label" for="message">Votre message</label>
-                <textarea id="message" class="form-textarea" name="message" rows="5" placeholder="Disponibilités, attentes, préférence de soin…"></textarea>
-              </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.com" required />
+            </div>
 
-              <button type="submit" class="btn-primary" style="width: 100%;">
-                <i class="fa-solid fa-paper-plane"></i>
-                Envoyer la demande
-              </button>
+            <div class="form-group">
+              <label for="service">Soin souhaité</label>
+              <input type="text" id="service" name="service" placeholder="Ex. Massage relaxant" />
+            </div>
 
-              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-            </form>
-          </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Votre demande, vos disponibilités..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-fill btn-full">Envoyer la demande</button>
+            <p class="form-note" id="formMessage"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-logo play">All4yu</div>
-      <p class="footer-copyright">© 2026 All4yu — Tous droits réservés.</p>
-      <div class="footer-links">
-        <a href="#accueil" class="footer-link">Accueil</a>
-        <a href="#services" class="footer-link">Soins</a>
-        <a href="#apropos" class="footer-link">À propos</a>
-        <a href="#contact" class="footer-link">Contact</a>
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Maguy Beauty & Wellness</p>
+        <p class="footer-text">Expérience bien-être à Bruxelles</p>
       </div>
+
+      <div class="footer-links">
+        <a href="#hero">Accueil</a>
+        <a href="#services">Soins</a>
+        <a href="#futon">Futon</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <p class="footer-copy">© 2026 Tous droits réservés.</p>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <script>
-    // Loader
-    window.addEventListener('load', () => {
-      const loader = document.getElementById('loader');
-      setTimeout(() => loader.classList.add('hidden'), 450);
-    });
-
-    // Header scroll
-    const header = document.getElementById('header');
-    function handleHeaderScroll() {
-      if (window.scrollY > 30) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    }
-    window.addEventListener('scroll', handleHeaderScroll);
-    handleHeaderScroll();
-
-    // Reveal animations
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -50px 0px'
-    });
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // Back to top
-    const backToTop = document.getElementById('backToTop');
-    function handleBackToTop() {
-      if (window.scrollY > 350) {
-        backToTop.classList.add('visible');
-      } else {
-        backToTop.classList.remove('visible');
-      }
-    }
-    window.addEventListener('scroll', handleBackToTop);
-    handleBackToTop();
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Mobile menu
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileNav = document.getElementById('mobileNav');
-    const overlay = document.getElementById('overlay');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-    const body = document.body;
-
-    function openMenu() {
-      mobileNav.classList.add('active');
-      overlay.classList.add('active');
-      mobileMenuBtn.classList.add('active');
-      mobileMenuBtn.setAttribute('aria-expanded', 'true');
-      mobileNav.setAttribute('aria-hidden', 'false');
-      body.style.overflow = 'hidden';
-    }
-
-    function closeMenu() {
-      mobileNav.classList.remove('active');
-      overlay.classList.remove('active');
-      mobileMenuBtn.classList.remove('active');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mobileNav.setAttribute('aria-hidden', 'true');
-      body.style.overflow = '';
-    }
-
-    function toggleMobileMenu() {
-      if (mobileNav.classList.contains('active')) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    }
-
-    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-    overlay.addEventListener('click', closeMenu);
-    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
-        closeMenu();
-      }
-    });
-
-    // Smooth scroll + active nav
-    const navLinks = document.querySelectorAll('.nav-link, .footer-link, .mobile-nav-link, .logo, .btn-cta, .btn-primary, .btn-secondary');
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        link.addEventListener('click', (e) => {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      }
-    });
-
-    const sections = document.querySelectorAll('main section[id]');
-    const topNavLinks = document.querySelectorAll('.nav-link');
-
-    function setActiveLink() {
-      let currentId = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if (window.scrollY >= sectionTop) {
-          currentId = section.getAttribute('id');
-        }
-      });
-
-      topNavLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-      });
-    }
-
-    window.addEventListener('scroll', setActiveLink);
-    setActiveLink();
-
-    // Contact form demo validation
-    const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatus');
-
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const nom = this.nom.value.trim();
-      const telephone = this.telephone.value.trim();
-      const email = this.email.value.trim();
-
-      if (!nom || !telephone || !email) {
-        formStatus.className = 'form-status error';
-        formStatus.textContent = 'Merci de remplir au minimum votre nom, votre téléphone et votre adresse e-mail.';
-        return;
-      }
-
-      formStatus.className = 'form-status success';
-      formStatus.textContent = `Merci ${nom} ! Votre demande a bien été préparée. Il ne reste plus qu’à connecter ce formulaire à un vrai service d’envoi.`;
-
-      this.reset();
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
